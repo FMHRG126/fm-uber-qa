@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>全家緊急人力支援｜常見Q&A</title>
+<style>
+  :root{
+    --navy:#0b2b5c;
+    --text:#243447;
+    --muted:#66778a;
+    --line:#d8e2ea;
+    --blue:#0d74d8;
+    --blue-soft-1:#eef8ff;
+    --blue-soft-2:#dff1ff;
+    --green:#08a84f;
+    --green-soft-1:#effff4;
+    --green-soft-2:#dff9e8;
+    --radius:16px;
+    --shadow:0 8px 24px rgba(22, 48, 74, .06);
+  }
+
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;
+    padding:0;
+    background:transparent;
+    color:var(--text);
+    font-family:
+      "Noto Sans TC","PingFang TC","Microsoft JhengHei",
+      system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+
+  .faq-wrap{
+    width:min(100%,1180px);
+    margin:0 auto;
+    padding:6px 8px 12px;
+  }
+
+  .intro{
+    text-align:center;
+    font-size:18px;
+    font-weight:700;
+    color:#3a4756;
+    margin:0 0 18px;
+    letter-spacing:.02em;
+  }
+
+  .faq-section{
+    border:1px solid #dbe6ee;
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin:0 0 18px;
+    box-shadow:var(--shadow);
+    background:#fff;
+  }
+
+  .section-head{
+    display:grid;
+    grid-template-columns:auto 1fr auto auto;
+    align-items:center;
+    gap:16px;
+    padding:10px 18px;
+    min-height:64px;
+  }
+
+  .section-head.blue{
+    background:linear-gradient(100deg,var(--blue-soft-1),var(--blue-soft-2));
+  }
+  .section-head.green{
+    background:linear-gradient(100deg,var(--green-soft-1),var(--green-soft-2));
+  }
+
+  .badge{
+    min-width:58px;
+    height:46px;
+    border-radius:12px;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    font-weight:800;
+    line-height:1;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);
+  }
+  .blue .badge{ background:linear-gradient(180deg,#1486ee,#0869c9); }
+  .green .badge{ background:linear-gradient(180deg,#11b95d,#069d49); }
+
+  .head-title{
+    position:relative;
+    font-size:25px;
+    font-weight:800;
+    color:var(--navy);
+    padding-left:18px;
+    line-height:1.25;
+    white-space:nowrap;
+  }
+  .head-title::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:3px;
+    height:34px;
+    border-radius:2px;
+    transform:translateY(-50%);
+    background:#71889d;
+  }
+
+  .head-icon{
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+  }
+  .head-icon svg{width:42px;height:42px}
+  .blue .head-icon{color:var(--blue)}
+  .green .head-icon{color:var(--green)}
+
+  .head-desc{
+    color:#63778b;
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  .faq-list{background:#fff}
+
+  details.faq-item{
+    border-top:1px solid var(--line);
+    background:#fff;
+  }
+
+  details.faq-item:first-child{border-top:0}
+
+  summary.faq-q{
+    list-style:none;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:28px 1fr 26px;
+    align-items:center;
+    gap:10px;
+    padding:13px 18px;
+    min-height:48px;
+    user-select:none;
+    transition:background .18s ease;
+  }
+  summary.faq-q::-webkit-details-marker{display:none}
+  summary.faq-q:hover{background:#f8fbfd}
+
+  .plus{
+    position:relative;
+    width:18px;
+    height:18px;
+  }
+  .plus::before,
+  .plus::after{
+    content:"";
+    position:absolute;
+    background:#1d344c;
+    border-radius:2px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+  }
+  .plus::before{width:14px;height:2px}
+  .plus::after{width:2px;height:14px;transition:transform .18s ease}
+
+  details[open] .plus::after{
+    transform:translate(-50%,-50%) scaleY(0);
+  }
+
+  .q-text{
+    font-size:17px;
+    line-height:1.55;
+    font-weight:700;
+    color:#314254;
+  }
+
+  .chev{
+    width:10px;
+    height:10px;
+    border-right:1.8px solid #4a5e72;
+    border-bottom:1.8px solid #4a5e72;
+    transform:rotate(45deg);
+    justify-self:center;
+    margin-top:-5px;
+    transition:transform .18s ease, margin .18s ease;
+  }
+  details[open] .chev{
+    transform:rotate(225deg);
+    margin-top:5px;
+  }
+
+  .faq-a{
+    padding:2px 54px 18px 56px;
+    color:#526375;
+    font-size:16px;
+    line-height:1.8;
+  }
+  .faq-a .placeholder{
+    border-left:4px solid #dce7ef;
+    padding:10px 14px;
+    background:#f9fbfc;
+    border-radius:8px;
+  }
+
+  @media (max-width: 780px){
+    .faq-wrap{padding:4px}
+    .intro{
+      text-align:left;
+      font-size:16px;
+      margin:0 6px 12px;
+    }
+    .section-head{
+      grid-template-columns:auto 1fr auto;
+      grid-template-areas:
+        "badge title icon"
+        "desc desc desc";
+      gap:8px 12px;
+      padding:11px 14px 10px;
+    }
+    .badge{grid-area:badge;min-width:52px;height:42px;font-size:23px}
+    .head-title{
+      grid-area:title;
+      font-size:21px;
+      padding-left:14px;
+      white-space:normal;
+    }
+    .head-title::before{height:30px}
+    .head-icon{grid-area:icon;width:38px;height:38px}
+    .head-icon svg{width:36px;height:36px}
+    .head-desc{
+      grid-area:desc;
+      font-size:13px;
+      white-space:normal;
+      padding-left:66px;
+    }
+    summary.faq-q{
+      grid-template-columns:24px 1fr 22px;
+      padding:12px 12px;
+      gap:8px;
+    }
+    .q-text{font-size:15.5px}
+    .faq-a{
+      padding:0 42px 16px 44px;
+      font-size:15px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="faq-wrap">
+    <p class="intro">常見問題依主題分類，點開即可查看答案</p>
+
+    <!-- 01 支援與職缺 -->
+    <section class="faq-section">
+      <div class="section-head blue">
+        <div class="badge">01</div>
+        <div class="head-title">支援與職缺</div>
+        <div class="head-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="currentColor">
+            <rect x="10" y="22" width="44" height="32" rx="6"/>
+            <path d="M24 22v-5c0-4 3-7 7-7h2c4 0 7 3 7 7v5h-6v-5c0-1-.6-1-1-1h-2c-.4 0-1 .1-1 1v5h-6z"/>
+            <circle cx="32" cy="37" r="4" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="head-desc">關於職缺申請、工作內容與支援相關問題</div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">什麼是崗位限定職缺？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">崗位限定職缺是指僅需執行指定崗位的工作，例如櫃台收銀、理貨品保或店舖清潔。
+
+**薪資會依職缺類型、支援時段及地區有所不同。**
+一般職缺（全崗位）的薪資較高；崗位限定職缺則依「櫃台／非櫃台」適用不同薪資。
+
+以一般會員為基準，例如一般時段：
+新竹（含）以北，全崗位 211元／時、崗限櫃台 200元／時、崗限非櫃台 196元／時。
+
+會員等級晉升後，資深會員 +5元／時、銀級會員 +10元／時、金級會員 +15元／時。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">已申請的職缺可以取消嗎？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">可以。若職缺已媒合成功，請先主動與店長聯繫；經店長同意後，再聯繫招募中心協助取消。
+
+若未經店長同意自行取消，將依取消時間列入請假或臨時取消紀錄。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">國定假日有雙倍薪資嗎？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">薪資Double的幾個日子📢
+💰小年夜、除夕、初一、初二、初三
+     (小年夜00:00~初三23:59:59)
+💰清明節 當天(00:00~23:59:59)
+💰端午節 當天(00:00~23:59:59)
+💰中秋節 當天(00:00~23:59:59)
+💰投票日 當天(00:00~23:59:59)
+⚠️緊急支援獎金、店長津貼、交通津貼、加班費 不會有雙倍⚠️</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">店長可以臨時更改工作內容嗎？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">一般職缺(全崗位)可依店舖現場需求安排不同工作。
+
+若為崗位限定職缺，應依原職缺刊登的指定崗位執行，原則上不得臨時改為其他崗位或全店工作；如有特殊需求，應先與會員溝通確認</div></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 02 出勤與請假 -->
+    <section class="faq-section">
+      <div class="section-head green">
+        <div class="badge">02</div>
+        <div class="head-title">出勤與請假</div>
+        <div class="head-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="currentColor">
+            <rect x="9" y="16" width="46" height="39" rx="7"/>
+            <rect x="19" y="8" width="6" height="16" rx="3"/>
+            <rect x="39" y="8" width="6" height="16" rx="3"/>
+            <g fill="#fff">
+              <rect x="19" y="29" width="8" height="8" rx="1"/>
+              <rect x="31" y="29" width="8" height="8" rx="1"/>
+              <rect x="43" y="29" width="8" height="8" rx="1"/>
+              <rect x="19" y="41" width="8" height="8" rx="1"/>
+              <rect x="31" y="41" width="8" height="8" rx="1"/>
+              <rect x="43" y="41" width="8" height="8" rx="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="head-desc">關於出勤、請假、時間計算等問題</div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">一般請假與臨時請假怎麼認定？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">以職缺支援開始時間前 36 小時為認定基準：
+
+一般請假：距離支援時間超過 36 小時提出取消。
+臨時請假：於支援開始前 36 小時內提出取消。
+
+請假皆會留下出勤紀錄；請假與臨時請假皆會影響當月KPI分數。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">遲到／早退怎麼計算？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">以職缺刊登的支援時間為認定基準：
+
+遲到：超過表定上班時間打卡，即列為遲到。
+早退：於表定下班時間前打卡離開，即列為早退。
+
+例如：職缺時間為 07:00–15:00，07:03 打卡即屬遲到；14:59 打卡下班即屬早退。
+
+每次遲到或早退皆會列入出勤異常，並影響當月KPI分數。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">可以自行延長支援時間嗎？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">不可以自行延長支援時間。
+
+如店舖有延長支援需求，須先經店長同意，並依實際支援時間完成工時確認；未經同意自行延長的時間，不得自行認定為支援工時。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">店長要求提前下班怎麼處理？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">若因店舖需求由店長主動要求提前下班，請先與店長確認實際支援時間。
+並請店長上系統修正工時及通知小編。</div></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 03 薪資、KPI與獎勵 -->
+    <section class="faq-section">
+      <div class="section-head blue">
+        <div class="badge">03</div>
+        <div class="head-title">薪資、KPI與獎勵</div>
+        <div class="head-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="currentColor">
+            <ellipse cx="27" cy="18" rx="14" ry="6"/>
+            <path d="M13 18v9c0 3 6 6 14 6s14-3 14-6v-9c-2 4-8 6-14 6s-12-2-14-6z"/>
+            <path d="M13 29v9c0 3 6 6 14 6 3 0 6-.4 8-1.2V34c-2 1-5 1.7-8 1.7-6 0-12-2-14-6z"/>
+            <ellipse cx="43" cy="39" rx="12" ry="5"/>
+            <path d="M31 39v8c0 3 5 5 12 5s12-2 12-5v-8c-2 3-7 5-12 5s-10-2-12-5z"/>
+          </svg>
+        </div>
+        <div class="head-desc">關於支援時薪、KPI與各項獎勵</div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">會員加扣分怎麼計算？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">會員 KPI 採每月計算，除店長評分外，也會依當月的出勤及服務紀錄進行加扣分。
+
+✅加分
+080 客服讚美：+10 分
+意見宅配讚美：+5 分
+營業主管／店長讚美：+1 分
+
+⚠️扣分
+曠職：-20 分
+臨時請假：-15 分
+一般請假：-5 分
+遲到／早退：-2 分
+080 客服抱怨：-10 分
+意見宅配：-5 分
+一般客訴：-5 分
+營業主管／店長投訴：-1 分
+
+全勤及多店支援不另外加分。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">領取KPI獎金要符合什麼條件？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">領取 KPI 獎金需同時符合以下條件：
+
+當月支援5次以上
+當月支援2家店舖以上
+當月店長評分不得出現2分以下評分
+KPI分數達80分以上
+
+符合上述條件後，再依當月 KPI 分數對應獎金級距發放。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">成長獎勵怎麼計算？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">成長獎勵會比較本月與前月的支援次數，只要本月支援次數有成長，即可依增加次數領取獎勵：
+
+較前月增加 4 次：200 元
+較前月增加 7 次：300 元
+較前月增加 10 次以上：500 元
+
+⚠️注意：前月至少需有 1 次支援紀錄；若前月支援為 0 次，當月不列入成長獎勵計算。
+
+成長獎勵每月計算，獎金於成長月份的次次月發放；若同時符合KPI獎勵資格，兩項獎勵可分別計算。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">什麼時候會發放獎金？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">各項獎金以每月為單位結算，符合獎勵資格後，原則上於結算月份的次次月發放。
+
+例如：10月符合獎勵資格 → 12月發放獎金。
+
+實際發放時間依公司獎金作業時程為準。</div></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 04 系統與會員資格 -->
+    <section class="faq-section">
+      <div class="section-head green">
+        <div class="badge">04</div>
+        <div class="head-title">系統與會員資格</div>
+        <div class="head-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="currentColor">
+            <circle cx="32" cy="19" r="11"/>
+            <path d="M13 53c0-11 8-20 19-20s19 9 19 20v3H13v-3z"/>
+          </svg>
+        </div>
+        <div class="head-desc">關於帳號、系統操作與會員資格相關問題</div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">薪資單怎麼看？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">目前薪資單可以在職缺中心>支援>薪資單上查看喔，若是找不到歡迎私訊小編。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">系統卡住怎麼辦？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">可以清除LINE的快取試試看，
+https://www.sogi.com.tw/articles/line/6256468。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">會員資格失效怎麼處理？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">若連續4個月未接職缺，會員資格將失效。
+
+如欲恢復會員資格，請聯繫招募中心安排重新面試，並由招募經理評估是否需要重新受訓：
+
+無須重新受訓：確認後即可恢復會員資格。
+**須重新受訓：完成訓練後恢復會員資格。</div></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q"><span class="plus"></span><span class="q-text">更換手機號碼後，帳號怎麼處理？</span><span class="chev"></span></summary>
+          <div class="faq-a"><div class="placeholder">請私訊小編，確認會員身分後會協助變更手機號碼。</div></div>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
